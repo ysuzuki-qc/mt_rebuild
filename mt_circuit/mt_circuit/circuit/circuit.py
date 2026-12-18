@@ -17,7 +17,7 @@ class QuantumCircuit:
         gate_name_list = ["RX", "RY", "RZ"]
         gate_name_list += ["u2", "u4"]
         gate_name_list += ["HPI", "CHPI"]
-        gate_name_list += ["MZ", "BARRIER"]
+        gate_name_list += ["MZ", "RESET", "BARRIER"]
         gate_name_list += ["SYNC"]
         if name not in gate_name_list:
             raise ValueError(f"gate name: {name} is not in known gate list. Available gates are {gate_name_list}")
@@ -43,7 +43,7 @@ class QuantumCircuit:
             expect_angle = True
             expect_matrix = False
             expect_num_target = 2
-        elif name in ["MZ", "BARRIER"]:
+        elif name in ["MZ", "RESET", "BARRIER"]:
             expect_angle = False
             expect_matrix = False
             expect_num_target = 1
@@ -133,6 +133,8 @@ class QuantumCircuit:
 
             elif gate_name == "MZ":
                 raise ValueError("Circuit with measurement cannot be converted to unitary")
+            elif gate_name == "RESET":
+                raise ValueError("Circuit with reset cannot be converted to unitary")
 
             elif gate_name in ["SYNC", "BLANK", "SYNC_ALL"]:
                 pass
